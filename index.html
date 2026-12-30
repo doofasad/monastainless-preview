@@ -97,6 +97,21 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('instrument-serif.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('instrument-serif-italic.woff2') format('woff2');
+}
+
 :root {
   /* three type sizes, and no others */
   --t-display: clamp(32px, 8.4vw, 56px);
@@ -279,7 +294,10 @@ a { color: inherit; text-decoration: none; }
 .hero-hours {
   grid-column: 1 / -1;
   display: inline-flex; align-items: center; gap: 8px;
-  font-size: var(--t-body); font-weight: 500;
+  font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
   color: rgba(255,255,255,.94);
   margin-bottom: 14px;
 }
@@ -290,10 +308,11 @@ a { color: inherit; text-decoration: none; }
 }
 .hero h1 {
   grid-column: 1 / -1;
-  font-size: var(--t-display);
-  line-height: 1.02;
-  letter-spacing: -.035em;
-  font-weight: 800;
+  font-family: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  font-size: clamp(36px, 9.6vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -.012em;
+  font-weight: 400;
   text-wrap: balance;
   max-width: 17ch;
   text-shadow: 0 1px 18px rgba(0,0,0,.5);
@@ -327,24 +346,27 @@ section { padding-top: var(--sec); }
   grid-column: 1 / -1;
   display: flex; align-items: baseline; gap: 10px;
   color: var(--ink-2);
-  font-size: 12px;
+  font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
   line-height: 1.3;
-  letter-spacing: .09em;
+  letter-spacing: .15em;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 500;
 }
 .kicker .idx {
   color: var(--accent);
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  font-size: 12px;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .1em;
 }
 .sec-head h2 {
   grid-column: 1 / -1;
-  font-size: var(--t-head);
-  line-height: 1.14;
-  letter-spacing: -.025em;
-  font-weight: 700;
+  font-family: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  font-size: clamp(27px, 7.6vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -.005em;
+  font-weight: 400;
   text-wrap: balance;
   max-width: 24ch;
 }
@@ -569,6 +591,19 @@ footer a.foot-link { color: var(--accent); font-weight: 600; }
     to { transform: scale(1); }
   }
 }
+
+/* ---- type treatment: one italic word per heading, as in the reel ---- */
+.hero h1 em, .sec-head h2 em { font-style: italic; }
+/* Devanagari has no matching serif on every phone; Hindi keeps the sans it
+   already had rather than falling back to a synthetic oblique */
+:lang(hi) .hero h1, :lang(hi) .sec-head h2 {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+:lang(hi) .hero h1 { font-size: var(--t-display); }
+:lang(hi) .sec-head h2 { font-size: var(--t-head); }
+:lang(hi) .hero-hours { letter-spacing: .04em; }
 
 /* ---- Hindi: Devanagari reads heavier and tighter at the same px, so it gets
    its own step of separation rather than the English scale squeezed ---- */
@@ -873,7 +908,7 @@ footer a.foot-link { color: var(--accent); font-weight: 600; }
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="wrap grid hero-inner" data-stagger>
     <p class="hero-hours" style="--i:0"><span class="dot" aria-hidden="true"></span><span data-i18n="eyebrow">Open 9 am - 7 pm, every day</span></p>
-    <h1 style="--i:1" data-i18n="h1">Darbhanga Jindal Stainless Steel &amp; Aluminium Works</h1>
+    <h1 style="--i:1" data-i18n="h1">Darbhanga Jindal Stainless Steel &amp; Aluminium <em>Works</em></h1>
     <p class="hero-sub" style="--i:2" data-i18n="sub">Custom stainless steel and aluminium fabrication in Shivdhara, Darbhanga. Gates, railings, sheds and more, made to order in our own workshop.</p>
     <div class="hero-actions" style="--i:3">
       <a class="btn btn-primary" href="tel:07783012635" aria-label="Call 077830 12635" data-i18n-aria="callAria">
@@ -897,7 +932,7 @@ footer a.foot-link { color: var(--accent); font-weight: 600; }
   <section id="work">
     <div class="wrap grid sec-head">
       <p class="kicker"><span class="idx" aria-hidden="true">01</span><span data-i18n="kickerWork">Recent work</span></p>
-      <h2 data-i18n="workH2">Built in our workshop, fitted across Darbhanga</h2>
+      <h2 data-i18n="workH2">Built in our workshop, fitted across <em>Darbhanga</em></h2>
     </div>
 
     <div class="rail" data-stagger>
@@ -951,7 +986,7 @@ footer a.foot-link { color: var(--accent); font-weight: 600; }
   <section id="services">
     <div class="wrap grid sec-head">
       <p class="kicker"><span class="idx" aria-hidden="true">02</span><span data-i18n="kickerMake">What we make</span></p>
-      <h2 data-i18n="makeH2">Steel and aluminium, measured for your space</h2>
+      <h2 data-i18n="makeH2">Steel and aluminium, <em>measured</em> for your space</h2>
     </div>
 
     <div class="wrap">
@@ -993,7 +1028,7 @@ footer a.foot-link { color: var(--accent); font-weight: 600; }
   <section id="visit">
     <div class="wrap grid sec-head">
       <p class="kicker"><span class="idx" aria-hidden="true">03</span><span data-i18n="kickerVisit">Visit or call</span></p>
-      <h2 data-i18n="visitH2">On Ajamnagar Main Road, Shivdhara</h2>
+      <h2 data-i18n="visitH2">On Ajamnagar Main Road, <em>Shivdhara</em></h2>
     </div>
 
     <div class="wrap">
@@ -1156,8 +1191,8 @@ footer a.foot-link { color: var(--accent); font-weight: 600; }
         el.setAttribute('data-en' + attr, orig);
       }
       var v = (lang === 'hi') ? HI[k] : null;
-      if (v) { if (prop) el.setAttribute(prop, v); else el.textContent = v; }
-      else if (orig !== null) { if (prop) el.setAttribute(prop, orig); else el.textContent = orig; }
+      if (v) { if (prop) el.setAttribute(prop, v); else if (v.indexOf('<') > -1) el.innerHTML = v; else el.textContent = v; }
+      else if (orig !== null) { if (prop) el.setAttribute(prop, orig); else if (orig.indexOf('<') > -1) el.innerHTML = orig; else el.textContent = orig; }
     });
   }
   function setLang(lang) {
